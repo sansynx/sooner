@@ -73,16 +73,16 @@ Amplify Gen 3 is the deployment platform and the source of the build and secrets
 
 ## Tech stack
 
-| Layer      | Choice                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| Hosting    | AWS Amplify Gen 3, `amplify.jsonc`, Next.js adapter                                         |
-| App        | Next.js 16 (App Router, server actions), React 19, TypeScript strict, Tailwind CSS v4       |
-| Database   | PostgreSQL on Neon with row level security and SQL functions for atomic stock               |
-| Auth       | Better Auth: email and password, closed sign-up, scrypt hashes, HttpOnly session cookie     |
-| Crypto     | Web Crypto ES256, CBOR and DEFLATE for a compact signed QR payload                          |
-| Shopper    | IndexedDB pantry, `.ics` calendar export, no cookies, no analytics, no third-party requests |
-| Quality    | Vitest, Playwright (Chromium, Firefox, WebKit), axe, Lighthouse CI, Biome, gitleaks         |
-| Build tools | AWS Agent Toolkit with the `aws-amplify` skill                                           |
+| Layer       | Choice                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| Hosting     | AWS Amplify Gen 3, `amplify.jsonc`, Next.js adapter                                         |
+| App         | Next.js 16 (App Router, server actions), React 19, TypeScript strict, Tailwind CSS v4       |
+| Database    | PostgreSQL on Neon with row level security and SQL functions for atomic stock               |
+| Auth        | Better Auth: email and password, closed sign-up, scrypt hashes, HttpOnly session cookie     |
+| Crypto      | Web Crypto ES256, CBOR and DEFLATE for a compact signed QR payload                          |
+| Shopper     | IndexedDB pantry, `.ics` calendar export, no cookies, no analytics, no third-party requests |
+| Quality     | Vitest, Playwright (Chromium, Firefox, WebKit), axe, Lighthouse CI, Biome, gitleaks         |
+| Build tools | AWS Agent Toolkit with the `aws-amplify` skill                                              |
 
 ## Security and privacy
 
