@@ -7,14 +7,22 @@ on:
 permissions:
   contents: read
 
+# This repository uses the SHA-256 object format (GitHub public preview), which actions/checkout@v4
+# cannot clone because it runs `git init` with SHA-1. Each job therefore fetches the commit by hand.
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" fetch --quiet origin "+${{ github.sha }}:refs/remotes/origin/ci"
+          git checkout --quiet --detach "${{ github.sha }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: pnpm/action-setup@v4
-        with: { version: 10 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
@@ -31,8 +39,14 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" fetch --quiet origin "+${{ github.sha }}:refs/remotes/origin/ci"
+          git checkout --quiet --detach "${{ github.sha }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: gitleaks (full history)
         run: |
           curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks
@@ -41,9 +55,15 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" fetch --quiet origin "+${{ github.sha }}:refs/remotes/origin/ci"
+          git checkout --quiet --detach "${{ github.sha }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: pnpm/action-setup@v4
-        with: { version: 10 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
@@ -66,9 +86,15 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" fetch --quiet origin "+${{ github.sha }}:refs/remotes/origin/ci"
+          git checkout --quiet --detach "${{ github.sha }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: pnpm/action-setup@v4
-        with: { version: 10 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
