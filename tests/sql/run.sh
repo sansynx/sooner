@@ -10,7 +10,7 @@ mkdir -p "$DIR/sql" && cp migrations/*.sql tests/sql/stub.sql tests/sql/seed.sql
 [ "$(id -u)" = 0 ] && chown -R postgres "$DIR"
 cleanup() { run "$PGBIN/pg_ctl -D $DIR/data stop -m immediate >/dev/null 2>&1 || true"; rm -rf "$DIR"; }
 trap cleanup EXIT
-run "$PGBIN/initdb -D $DIR/data -A trust >/dev/null"
+run "$PGBIN/initdb -D $DIR/data -U postgres -A trust >/dev/null"
 run "$PGBIN/pg_ctl -D $DIR/data -o '-p $PORT -k $DIR -c listen_addresses=' -l $DIR/log -w start >/dev/null"
 P="psql -h $DIR -p $PORT -U postgres -v ON_ERROR_STOP=1 -q -X"
 run "$P -d postgres -c 'create database t'"
