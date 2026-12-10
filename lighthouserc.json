@@ -1,0 +1,69 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://localhost:3200/",
+        "http://localhost:3200/shop",
+        "http://localhost:3200/b",
+        "http://localhost:3200/deals/store",
+        "http://localhost:3200/privacy",
+        "http://localhost:3200/terms",
+        "http://localhost:3200/store/sign-in"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:best-practices": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ]
+      },
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "/shop$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "^(?!.*/shop$).*$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".local/audit/lighthouse"
+    }
+  }
+}
