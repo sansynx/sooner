@@ -30,7 +30,7 @@ Sooner helps a food store mark stock down before its date and helps the shopper 
 | Crypto   | Web Crypto ES256 for signed receipts, CBOR and DEFLATE for the QR payload                                        |
 | Shopper  | IndexedDB (`idb`) pantry, `.ics` calendar export, no cookies or analytics                                        |
 | Quality  | Vitest, Playwright (Chromium, Firefox, WebKit), axe, Lighthouse CI, Biome, gitleaks in CI                        |
-| Tooling  | Claude Code with the AWS `aws-amplify` agent skill; pnpm 10, Node 22                                             |
+| Tooling  | AWS Agent Toolkit with the `aws-amplify` skill, pnpm 10, Node 22                                                 |
 
 ## Commands
 
@@ -66,7 +66,7 @@ Node 22, pnpm 10. Pre-commit runs Biome on staged files and gitleaks if installe
 | `migrations/`                                                                                                  | Postgres schema with row-level security and the stock functions. Applied to Neon; the console reads and writes through it (`src/server/`)         |
 | `src/server/`                                                                                                  | Server only: `db.ts` adapter, `auth.ts`, `session.ts`, `store-data.ts` (loads `StoreState`), `actions.ts` (server actions over the SQL functions) |
 | `tests/unit/`, `tests/e2e/`, `tests/neon/`, `tests/db/`                                                        | Vitest, Playwright (public pages), Playwright personas against the Neon test branch, DB suite                                                     |
-| `docs/`                                                                                                        | `ARCHITECTURE.md`, `DATA_MODEL.md`, `BASKET_FLOW.md`, `SECURITY.md`, `DESIGN.md`, `DEPLOYMENT.md`, `COSTS.md`, `hackathon/`                       |
+| `docs/`                                                                                                        | `ARCHITECTURE.md`, `DATA_MODEL.md`, `BASKET_FLOW.md`, `SECURITY.md`, `DESIGN.md`, `COSTS.md`, `hackathon/`                                        |
 | `video/`                                                                                                       | The demo video (under 3 minutes) and its transcript                                                                                               |
 
 ## Invariants: do not break these

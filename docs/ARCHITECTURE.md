@@ -1,6 +1,6 @@
 # Architecture
 
-The full picture is in [architecture.svg](architecture.svg) (also [architecture.html](architecture.html)); the basket sequence is in [BASKET_FLOW.md](BASKET_FLOW.md); tables are in [DATA_MODEL.md](DATA_MODEL.md).
+See the [architecture diagram](architecture.svg), [basket flow](BASKET_FLOW.md), and [data model](DATA_MODEL.md).
 
 Sooner has two halves that never need to be online together.
 

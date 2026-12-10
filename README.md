@@ -67,11 +67,9 @@ Details, decisions and trade-offs: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Amplify Gen 3 is the deployment platform and the source of the build and secrets workflow.
 
-- **Hosting.** `amplify.jsonc` builds with the Amplify Next.js adapter; the app runs in `us-east-1` with a preview environment and a production environment.
-- **Secrets.** Database URLs, the Better Auth secret and the receipt signing key are set with `aws amplifygen3 var set <NAME> --secret` and never appear in the repository.
-- **Deploy flow.** `aws amplifygen3 deploy` creates the preview; `aws amplifygen3 deploy -e production` follows only after the preview passes the test suites and the owner says yes.
-- **Agent skill.** The build used the `aws-amplify` agent skill from the AWS Agent Toolkit. Its rules shaped the decisions: Gen 3 by default, secrets out of code, preview before production, an explicit yes before production. Evidence is in [docs/hackathon/AMPLIFY_SKILL.md](docs/hackathon/AMPLIFY_SKILL.md).
-- **Cost control.** AWS budget alerts at 50% and 80% of the monthly budget. See [docs/COSTS.md](docs/COSTS.md).
+- `amplify.jsonc` builds and packages the app with the Amplify Next.js adapter.
+- AWS Amplify stores deployment secrets and hosts the preview and production environments.
+- The AWS Agent Toolkit's `aws-amplify` skill guided the build and preview workflow. See the [skill installation and use](docs/hackathon/AMPLIFY_SKILL.md).
 
 ## Tech stack
 
@@ -84,7 +82,7 @@ Amplify Gen 3 is the deployment platform and the source of the build and secrets
 | Crypto     | Web Crypto ES256, CBOR and DEFLATE for a compact signed QR payload                          |
 | Shopper    | IndexedDB pantry, `.ics` calendar export, no cookies, no analytics, no third-party requests |
 | Quality    | Vitest, Playwright (Chromium, Firefox, WebKit), axe, Lighthouse CI, Biome, gitleaks         |
-| Built with | Claude Code and the AWS `aws-amplify` agent skill                                           |
+| Build tools | AWS Agent Toolkit with the `aws-amplify` skill                                           |
 
 ## Security and privacy
 
@@ -139,7 +137,7 @@ src/components/     ui primitives, store and shopper screens, charts
 src/styles/         tokens.css (all colour), glass.css, globals.css
 migrations/         PostgreSQL schema, row level security, stock functions
 tests/              unit, e2e, db, neon (console personas), sql
-docs/               architecture, data model, security, design, deployment, costs, hackathon
+docs/               architecture, data model, security, design, costs, hackathon
 video/              the demo video and its transcript
 ```
 
