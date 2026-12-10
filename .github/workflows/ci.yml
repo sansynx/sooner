@@ -1,0 +1,78 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm contrast
+      - run: pnpm exec vitest run --coverage
+      - run: pnpm audit --audit-level high
+      - run: pnpm build
+      - run: pnpm check:bundle
+      - run: bash tests/sql/run.sh
+        env: { PGBIN: /usr/lib/postgresql/16/bin }
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks (full history)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --no-banner --redact .
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Throwaway signing key for the test server
+        run: |
+          node --experimental-strip-types scripts/gen-keys.ts ci
+          echo "::add-mask::$(cat .local/ci.private.jwk.json)"
+          echo "BASKET_SIGNING_PRIVATE_JWK=$(cat .local/ci.private.jwk.json)" >> "$GITHUB_ENV"
+          echo "BASKET_KID=ci" >> "$GITHUB_ENV"
+      - run: pnpm build
+      - run: pnpm exec next start -p 3100 &
+      - run: npx wait-on http://localhost:3100/api/health
+      - run: pnpm e2e
+        env: { ALL_BROWSERS: "1", BASE_URL: "http://localhost:3100", CHECK_PROD_HEADERS: "1" }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-results, path: .local/test-results }
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec next start -p 3200 &
+      - run: npx wait-on http://localhost:3200/api/health
+      - run: npx @lhci/cli@0.16 autorun
