@@ -14,7 +14,9 @@ export default async function SignIn({
   searchParams: Promise<{ reason?: string }>;
 }) {
   const { reason } = await searchParams;
-  if (reason !== "no-store" && (await currentUser())) redirect("/store");
+  // An unconfigured or unreachable auth service must still show the form, not a 500 page.
+  const user = reason === "no-store" ? null : await currentUser().catch(() => null);
+  if (user) redirect("/store");
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-5 py-10 text-center">
       <Link href="/" aria-label="Sooner home">
