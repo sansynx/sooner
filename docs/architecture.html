@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sooner architecture</title>
+<style>body{margin:0;padding:1rem;background:#0a0a0b}svg{max-width:100%;height:auto;display:block;margin:0 auto}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="ti de"><title id="ti">Sooner architecture</title><desc id="de">A store console signs staff in with Better Auth on one Next.js app hosted on AWS Amplify. Server actions call Neon Postgres as the signed-in user so row level security keeps stores apart. After a sale the server signs a receipt with an ES256 key held in the Amplify secret store. The basket travels in the URL fragment of a QR link to the shopper phone, which verifies the signature and keeps the pantry in IndexedDB. Public rescue prices and public keys are served from the same app.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ddc594"/></marker></defs>
+<rect width="1600" height="960" fill="#0a0a0b"/>
+<text x="40" y="56" font-size="26" font-weight="650" fill="#f4f1ea" text-anchor="start">Sooner: how a delivery becomes a shopper&#x27;s reminder</text>
+<text x="40" y="84" font-size="15" font-weight="400" fill="#b4aea3" text-anchor="start">One Next.js app on AWS Amplify. Neon Postgres behind row level security. The shopper side stores nothing on a server.</text>
+<rect x="40" y="120" width="300" height="520" rx="22" fill="#131315" fill-opacity="0.55" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="64" y="156" font-size="13" font-weight="600" fill="#b4aea3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">STORE CONSOLE (staff browser)</text>
+<rect x="400" y="120" width="640" height="700" rx="22" fill="#131315" fill-opacity="0.55" stroke="#ddc594" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="424" y="156" font-size="13" font-weight="600" fill="#ddc594" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AWS AMPLIFY GEN 3  -  one Next.js 16 app</text>
+<rect x="1100" y="120" width="460" height="330" rx="22" fill="#131315" fill-opacity="0.55" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1124" y="156" font-size="13" font-weight="600" fill="#b4aea3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">NEON POSTGRES</text>
+<rect x="1100" y="500" width="460" height="320" rx="22" fill="#131315" fill-opacity="0.55" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1124" y="536" font-size="13" font-weight="600" fill="#b4aea3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SHOPPER PHONE (no account)</text>
+<rect x="70" y="170" width="240" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="90" y="201.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Receive</text>
+<text x="90" y="225.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">GS1 label scan or paste</text>
+<rect x="70" y="270" width="240" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="90" y="301.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Stock and markdowns</text>
+<text x="90" y="325.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">FEFO, rescue shelf</text>
+<rect x="70" y="370" width="240" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="90" y="401.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Till</text>
+<text x="90" y="425.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">scan, pay, sale id</text>
+<rect x="70" y="470" width="240" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="90" y="501.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Reports and Today</text>
+<text x="90" y="525.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">what expires first</text>
+<rect x="70" y="570" width="240" height="50" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="90" y="601.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Team (owner only)</text>
+<rect x="430" y="170" width="580" height="86" rx="14" fill="#1b1b1e" stroke="#ddc594" stroke-width="2"/>
+<text x="450" y="209.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Better Auth</text>
+<text x="450" y="233.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">closed sign-up, scrypt hashed passwords, HttpOnly session</text>
+<rect x="430" y="290" width="580" height="86" rx="14" fill="#1b1b1e" stroke="#ddc594" stroke-width="2"/>
+<text x="450" y="329.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Server actions</text>
+<text x="450" y="353.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">check with the pure engine, then call SQL functions</text>
+<rect x="430" y="410" width="580" height="86" rx="14" fill="#1b1b1e" stroke="#ddc594" stroke-width="2"/>
+<text x="450" y="449.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Receipt signer</text>
+<text x="450" y="473.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">ES256, key held in the Amplify secret store</text>
+<rect x="430" y="530" width="280" height="86" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="450" y="569.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Public pages</text>
+<text x="450" y="593.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">/shop  /deals/&lt;store&gt;  /privacy</text>
+<rect x="730" y="530" width="280" height="86" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="750" y="569.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Key registry</text>
+<text x="750" y="593.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">/.well-known/sooner-keys.json</text>
+<rect x="430" y="650" width="580" height="50" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="450" y="681.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Secrets: aws amplifygen3 var set &lt;NAME&gt; --secret</text>
+<text x="430" y="742" font-size="13" font-weight="400" fill="#b4aea3" text-anchor="start">Preview first, production after an explicit yes. Security headers, CSP and HSTS on every route.</text>
+<text x="430" y="764" font-size="13" font-weight="400" fill="#b4aea3" text-anchor="start">Amplify Gen 3 CLI + aws-amplify agent skill drive every deploy.</text>
+<rect x="1130" y="170" width="400" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="201.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Row level security</text>
+<text x="1150" y="225.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">stores stay apart, role app_runtime</text>
+<rect x="1130" y="260" width="400" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="291.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Atomic stock functions</text>
+<text x="1150" y="315.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">receive_batch, sell, record_waste</text>
+<rect x="1130" y="350" width="400" height="70" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="381.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Audit log and team</text>
+<text x="1150" y="405.0" font-size="14" font-weight="400" fill="#b4aea3" text-anchor="start">who did what, owner roles</text>
+<rect x="1130" y="550" width="400" height="60" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="586.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Opens /b#basket</text>
+<rect x="1130" y="628" width="400" height="60" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="664.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Verifies the ES256 signature</text>
+<rect x="1130" y="706" width="400" height="60" rx="14" fill="#1b1b1e" stroke="#3a3a3f" stroke-width="1.5"/>
+<text x="1150" y="742.0" font-size="18" font-weight="600" fill="#f4f1ea" text-anchor="start">Pantry in IndexedDB, .ics reminders</text>
+<text x="1130" y="800" font-size="13" font-weight="400" fill="#b4aea3" text-anchor="start">The part after # is never sent to a server.</text>
+<path d="M340,213 L430,213" fill="none" stroke="#ddc594" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="385" cy="213" r="13" fill="#0a0a0b" stroke="#ddc594" stroke-width="1.5"/>
+<text x="385" y="218" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="middle">1</text>
+<path d="M340,333 L430,333" fill="none" stroke="#ddc594" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="385" cy="333" r="13" fill="#0a0a0b" stroke="#ddc594" stroke-width="1.5"/>
+<text x="385" y="338" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="middle">2</text>
+<path d="M1010,333 L1100,333 L1100,295 L1130,295" fill="none" stroke="#ddc594" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="1055" cy="333" r="13" fill="#0a0a0b" stroke="#ddc594" stroke-width="1.5"/>
+<text x="1055" y="338" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="middle">3</text>
+<path d="M720,376 L720,410" fill="none" stroke="#ddc594" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="720" cy="393" r="13" fill="#0a0a0b" stroke="#ddc594" stroke-width="1.5"/>
+<text x="720" y="398" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="middle">4</text>
+<path d="M1010,453 L1070,453 L1070,580 L1130,580" fill="none" stroke="#ddc594" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<circle cx="1070" cy="516" r="13" fill="#0a0a0b" stroke="#ddc594" stroke-width="1.5"/>
+<text x="1070" y="521" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="middle">5</text>
+<text x="40" y="862" font-size="14" font-weight="500" fill="#b4aea3" text-anchor="start">1  Staff sign in with Better Auth      2  Actions run as that user      3  Row level security isolates each store</text>
+<text x="40" y="888" font-size="14" font-weight="500" fill="#b4aea3" text-anchor="start">4  The server signs the sale      5  The QR link carries the basket to the phone (dashed)</text>
+<text x="40" y="926" font-size="13" font-weight="400" fill="#b4aea3" text-anchor="start">The shopper side reads only public keys, public rescue prices and legal pages from the server. Shopper data never reaches a server.</text>
+</svg>
+</body>
+</html>
