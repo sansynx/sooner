@@ -13,7 +13,7 @@ Batch-level expiry tracking and a rescue shelf for food stores, with a signed re
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-ddc594?style=flat-square&labelColor=131315)
 ![Neon Postgres](https://img.shields.io/badge/Postgres-Neon-ddc594?style=flat-square&labelColor=131315)
 
-`#commercial-potential` &nbsp; `#AWSAmplifyCompetition`
+`#social-good` &nbsp; `#AWSAmplifyCompetition`
 
 </div>
 

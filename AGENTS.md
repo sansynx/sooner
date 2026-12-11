@@ -17,7 +17,7 @@ Sooner helps a food store mark stock down before its date and helps the shopper 
 - **Purpose:** sell short-dated food at a fair price before it is wasted, then give the shopper a reminder in their own calendar. One signed receipt QR joins both sides.
 - **Entry points:** landing `/`, shopper `/shop` and `/b`, store console `/store`, public rescue prices `/deals/<store>`, key registry `/.well-known/sooner-keys.json`.
 - **Live deployment:** https://sooner.amplify.app (AWS Amplify Gen 3, us-east-1). The demo login buttons exist only when `DEMO_ENABLED=1`.
-- **Hackathon:** AWS "Amplify Your Ideas", tags `#commercial-potential` and `#AWSAmplifyCompetition`. Submission files are in `docs/hackathon/` and the demo video is in `video/`.
+- **Hackathon:** AWS "Amplify Your Ideas" in Social Good (`#social-good`). Submission files are in `docs/hackathon/`. The demo video is in `video/`, and its public description must begin with `#AWSAmplifyCompetition`.
 
 ## Tech stack
 
