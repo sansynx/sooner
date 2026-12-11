@@ -7,14 +7,14 @@ Sooner helps neighbourhood grocers mark down food before it goes to waste. Shopp
 - [Live app on AWS Amplify](https://sooner.amplify.app)
 - [Public source repository](https://github.com/sansynx/sooner) and [MIT license](../../LICENSE)
 - [AWS Builder Center article draft](ARTICLE.md)
-- [Demo recording](../../video/sooner-launch.mp4), 2 minutes and 35 seconds
+- [Demo video on YouTube](https://youtu.be/PcWyG-u6mHI)
 - [AWS Amplify skill installation and use](AMPLIFY_SKILL.md)
 
-## Publish the video and article
+## Check the video and publish the article
 
-Publish the demo publicly on YouTube, Vimeo, Facebook Video, or Youku. The narration must name the AWS Amplify Your Ideas Competition, and the video description must begin with `#AWSAmplifyCompetition`. The [current transcript](../../video/README.md) mentions AWS Amplify but omits the competition name.
+Confirm that the YouTube video is set to **Public**, that the narration names the AWS Amplify Your Ideas Competition, and that the description begins with `#AWSAmplifyCompetition`.
 
-In the [article draft](ARTICLE.md), replace the GitHub recording link with the public video URL. In AWS Builder Center, sign in, select **+**, then **Create article**. Paste the article and publish it. [AWS Builder Center](https://builder.aws.com/) · [Article publishing guide](https://builder.aws.com/faq)
+In AWS Builder Center, sign in, select **+**, then **Create article**. Paste the [article draft](ARTICLE.md), which includes the YouTube link, and publish it. [AWS Builder Center](https://builder.aws.com/) · [Article publishing guide](https://builder.aws.com/faq)
 
 ## Submit the project
 

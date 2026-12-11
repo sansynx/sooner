@@ -2,7 +2,7 @@
 
 I built Sooner for the AWS Amplify Your Ideas Competition in the Social Good category (`#social-good`).
 
-[Try the live app](https://sooner.amplify.app) · [Browse the source code](https://github.com/sansynx/sooner) · [Watch the 2:35 demo](https://github.com/sansynx/sooner/blob/main/video/sooner-launch.mp4)
+[Try the live app](https://sooner.amplify.app) · [Browse the source code](https://github.com/sansynx/sooner) · [Watch the demo on YouTube](https://youtu.be/PcWyG-u6mHI)
 
 A tub of yoghurt that expires tomorrow can sit next to one with a week left. If the shop spots it in time, someone who plans to eat it tonight could buy it for less. If nobody spots it, the shop might throw it away while the shopper pays full price for the one beside it.
 

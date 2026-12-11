@@ -6,7 +6,7 @@
 
 Batch-level expiry tracking and a rescue shelf for food stores, with a signed receipt QR that fills the shopper's own calendar. No shopper account. No shopper data on any server.
 
-[Live app](https://sooner.amplify.app) &nbsp;|&nbsp; [Demo video](video/sooner-launch.mp4) &nbsp;|&nbsp; [Architecture](docs/ARCHITECTURE.md) &nbsp;|&nbsp; [Costs and pricing](docs/COSTS.md) &nbsp;|&nbsp; [Submission pack](docs/hackathon/SUBMISSION.md)
+[Live app](https://sooner.amplify.app) &nbsp;|&nbsp; [Demo video](https://youtu.be/PcWyG-u6mHI) &nbsp;|&nbsp; [Architecture](docs/ARCHITECTURE.md) &nbsp;|&nbsp; [Costs and pricing](docs/COSTS.md) &nbsp;|&nbsp; [Submission pack](docs/hackathon/SUBMISSION.md)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-ddc594?style=flat-square&labelColor=131315)
 ![Hosted on AWS Amplify Gen 3](https://img.shields.io/badge/hosted%20on-AWS%20Amplify%20Gen%203-ddc594?style=flat-square&labelColor=131315)
@@ -42,7 +42,7 @@ One signed QR code joins both sides.
 3. Open **Receiving**, **Stock**, **Rescue** and **Till** to run the loop: receive a label, approve a markdown, sell with the rescue price, and get a signed receipt QR.
 4. Open the receipt link, or choose **I bought food** on the landing page and **Try an example receipt**, to see the shopper side.
 
-The demo buttons are on for the hackathon deployment only (`DEMO_ENABLED=1`). The demo store is public and its data is editable, so treat it as a sandbox. A [2:35 demo video](video/sooner-launch.mp4) walks through the same path.
+The demo buttons are on for the hackathon deployment only (`DEMO_ENABLED=1`). The demo store is public and its data is editable, so treat it as a sandbox. The [demo video](https://youtu.be/PcWyG-u6mHI) walks through the same path.
 
 ## How it works
 
